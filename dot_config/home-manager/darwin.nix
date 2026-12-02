@@ -229,7 +229,7 @@
     StandardErrorPath = "/var/log/nh-clean.error.log";
   };
 
-  programs.nix-secure-enclave-key = {
+  programs.secure-enclave-key = {
     enable = true;
 
     identities.git-signing = {

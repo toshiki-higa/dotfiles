@@ -434,11 +434,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1795995674,
-        "narHash": "sha256-UtU5PMx8cJXtZIHNplGeyl4pn2wqAs8JvPNX6NEOW5w=",
+        "lastModified": 1795996522,
+        "narHash": "sha256-7Hop7aJE81+qRNHY+fWw/soUTI8idQAnGUiz203Lk3Y=",
         "owner": "ryoppippi",
         "repo": "nix-secure-enclave-key",
-        "rev": "40c9b9e515af117a5d0f40aae95e52915936bf6d",
+        "rev": "0532b6d9631b79c30c948c66cf2ecb58909d3ccd",
         "type": "github"
       },
       "original": {
