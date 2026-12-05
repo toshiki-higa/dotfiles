@@ -198,6 +198,10 @@
       "tailscale-app"
       "macfuse"
 
+      # AI
+      "openusage"
+      "vibeproxy"
+
       # iOS
       # Related: https://github.com/mrdrvt99/Altstore-Repository
       "altserver"
@@ -209,9 +213,7 @@
       "slack"
       "meetingbar"
 
-      # Tools
-      "openusage"
-      "vibeproxy"
+      # Other Tools
       "raspberry-pi-imager"
     ];
 
