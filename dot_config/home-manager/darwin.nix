@@ -194,6 +194,7 @@
       # Developer tools
       "zed"
       "ghostty"
+      "rex-app"
       "orbstack"
       "tailscale-app"
       "macfuse"
