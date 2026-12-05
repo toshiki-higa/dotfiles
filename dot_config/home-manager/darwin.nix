@@ -96,8 +96,8 @@
     };
   };
 
-  # Disable CursorUIViewService to prevent memory growth
   system.activationScripts.postActivation.text = ''
+    # Disable CursorUIViewService to prevent memory growth
     /bin/mkdir -p /Library/Preferences/FeatureFlags/Domain
     /usr/bin/defaults write \
       /Library/Preferences/FeatureFlags/Domain/UIKit.plist \
@@ -108,6 +108,23 @@
       com.apple.symbolichotkeys.plist >/dev/null
     /usr/bin/sudo -u ${username} \
       /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+
+    # Enable the registered Bitwarden passkey extension for the logged-in user.
+    if [ "$(/usr/bin/stat -f %Su /dev/console)" = "${username}" ]; then
+      bitwarden_uid=$(/usr/bin/id -u "${username}")
+      bitwarden_extension=com.bitwarden.desktop.autofill-extension
+
+      bitwarden_pluginkit() {
+        /bin/launchctl asuser "$bitwarden_uid" \
+          /usr/bin/sudo -n -u "${username}" /usr/bin/pluginkit "$@"
+      }
+
+      if bitwarden_matches=$(bitwarden_pluginkit -m -i "$bitwarden_extension") &&
+        /usr/bin/grep -Fq "$bitwarden_extension" <<< "$bitwarden_matches"; then
+        bitwarden_pluginkit -e use -i "$bitwarden_extension" ||
+          printf '%s\n' 'Could not enable the Bitwarden passkey extension' >&2
+      fi
+    fi
   '';
 
   users.users.${username}.home = "/Users/${username}";
