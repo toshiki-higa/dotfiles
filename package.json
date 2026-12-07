@@ -10,5 +10,5 @@
     "secretlint": "13.0.4",
     "vite-plus": "0.2.9"
   },
-  "packageManager": "pnpm@11.22.0"
+  "packageManager": "pnpm@12.9.0"
 }

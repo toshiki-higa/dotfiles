@@ -21,7 +21,7 @@
         devShells.default = pkgs.mkShell {
           packages = [
             pkgs.nodejs_24
-            pkgs.pnpm
+            pkgs.pnpm_12
           ];
           shellHook = ''
             # Resolve project-local bins/modules for pnpm's global virtual store.
